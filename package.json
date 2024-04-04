@@ -1,0 +1,22 @@
+{
+  "name": "minicity",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "make-directories": "mkdir -p static/js",
+    "build": "npm run make-directories && esbuild index.ts --bundle --outfile=static/js/bundle.js",
+    "watch": "npm run build -- --watch"
+  },
+  "author": "edbrn",
+  "license": "ISC",
+  "dependencies": {
+    "esbuild": "^0.20.2",
+    "express": "^4.19.2",
+    "phaser": "^3.80.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21"
+  }
+}
