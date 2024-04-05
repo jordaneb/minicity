@@ -113,22 +113,21 @@ class MiniCity extends Phaser.Scene {
         this.physics.add.collider(player, solidBlocks);
 
         this.drawGround();
-        this.drawBuilding(10, 15, concreteShack)
+        this.drawBuilding(10, 10, concreteShack)
 
-        railway = new Railway(1, 1, [
-            {direction: 'down', length: 6},
-            {direction: 'right', length: 3},
-            {direction: 'right', length: 1, isStation: true},
+        railway = new Railway(3, 3, [
             {direction: 'right', length: 2},
-            {direction: 'up', length: 2},
-            {direction: 'up', length: 1, isStation: true},
-            {direction: 'up', length: 2},
-            {direction: 'left', length: 5},
+            {direction: 'right', length: 1, isStation: true},
+            {direction: 'right', length: 12},
+            {direction: 'down', length: 15},
+            {direction: 'left', length: 4},
+            {direction: 'left', length: 1, isStation: true},
+            {direction: 'left', length: 10},
         ])
         railway.draw(this)
 
-        train = new Train(railway)
-        train.draw(this)
+        train = new Train(railway, this, player)
+        train.draw()
     
         if (this.input.keyboard) {
             cursors = this.input.keyboard.createCursorKeys();
@@ -136,7 +135,7 @@ class MiniCity extends Phaser.Scene {
     }
     
     update() {
-        train.update(this, player)
+        train.update()
         
         if (cursors.left.isDown && player.x >= 0) {
             player.setVelocityX(-100);

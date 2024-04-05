@@ -1,6 +1,7 @@
 import { toTopLeft } from './coord';
 import { Coord, Direction } from './types';
 import Phaser, { Geom } from 'phaser';
+import _ from 'underscore';
 
 interface RailwayStretch {
     direction: Direction,
@@ -8,10 +9,13 @@ interface RailwayStretch {
     isStation?: boolean;
 }
 
+const PAUSE_AT_STATION_FOR_MS = 2500
+
 export class Railway {
     public stretches: ReadonlyArray<RailwayStretch>;
     public y: number;
     public x: number;
+    public stations: Phaser.GameObjects.Image[] = [];
 
     constructor(x: number, y: number, stretches: ReadonlyArray<RailwayStretch>) {
         this.x = x
@@ -23,34 +27,37 @@ export class Railway {
         this.draw(scene)
     }
 
+    drawRail(scene: Phaser.Scene, x: number, y: number, isHorizontal: boolean, isStation: boolean) {
+        const rail = scene.physics.add.image(toTopLeft(x), toTopLeft(y), 'rail')
+        rail.name = "rail"
+
+        if (isHorizontal) {
+            rail.angle = 90
+        }
+
+        if (isStation) {
+            this.stations = [...this.stations, rail]
+
+            if (isHorizontal) {
+                scene.add.image(toTopLeft(x), toTopLeft(y + 1), 'concrete-floor')
+                scene.add.image(toTopLeft(x + 1), toTopLeft(y + 1), 'concrete-floor')
+                scene.add.image(toTopLeft(x - 1), toTopLeft(y + 1), 'concrete-floor')
+            } else {
+                scene.add.image(toTopLeft(x + 1), toTopLeft(y), 'concrete-floor')
+                scene.add.image(toTopLeft(x + 1), toTopLeft(y + 1), 'concrete-floor')
+                scene.add.image(toTopLeft(x + 1), toTopLeft(y - 1), 'concrete-floor')
+            }
+        }
+    }
+
     draw(scene: Phaser.Scene) {
         var currentX = this.x
         var currentY = this.y
 
-        function drawRail(x: number, y: number, isHorizontal: boolean, isStation: boolean) {
-            const rail = scene.add.image(toTopLeft(currentX), toTopLeft(currentY), 'rail')
-
-            if (isHorizontal) {
-                rail.angle = 90
-            }
-
-            if (isStation) {
-                if (isHorizontal) {
-                    scene.add.image(toTopLeft(currentX), toTopLeft(currentY + 1), 'concrete-floor')
-                    scene.add.image(toTopLeft(currentX + 1), toTopLeft(currentY + 1), 'concrete-floor')
-                    scene.add.image(toTopLeft(currentX - 1), toTopLeft(currentY + 1), 'concrete-floor')
-                } else {
-                    scene.add.image(toTopLeft(currentX + 1), toTopLeft(currentY), 'concrete-floor')
-                    scene.add.image(toTopLeft(currentX + 1), toTopLeft(currentY + 1), 'concrete-floor')
-                    scene.add.image(toTopLeft(currentX + 1), toTopLeft(currentY - 1), 'concrete-floor')
-                }
-            }
-        }
-
         this.stretches.map(stretch => {
             for (var i = 0; i < stretch.length; i++) {
                 const isHorizontal = stretch.direction === 'left' || stretch.direction === 'right'
-                drawRail(toTopLeft(currentX), toTopLeft(currentY), isHorizontal, stretch.isStation)
+                this.drawRail(scene, currentX, currentY, isHorizontal, stretch.isStation)
 
                 if (stretch.direction === 'up') {
                     currentY = currentY - 1
@@ -72,13 +79,22 @@ export class Train {
     
     public sprite: Phaser.Types.Physics.Arcade.ImageWithDynamicBody;
     public playerOnBoard: boolean = false
+    public isAtStation: boolean = false
+    public scene: Phaser.Scene
+    public player: any
 
-    constructor(railway: Railway) {
+    constructor(railway: Railway, scene: Phaser.Scene, player: any) {
         this.railway = railway
+        this.scene = scene
+        this.player = player
     }
 
-    draw(scene: Phaser.Scene) {
-        this.sprite = scene.physics.add.image(toTopLeft(this.railway.x), toTopLeft(this.railway.y), 'train').setInteractive()
+    private throttledIsAtStation = _.throttle(() => {
+        this.isAtStation = true
+    }, PAUSE_AT_STATION_FOR_MS + 200)
+
+    draw() {
+        this.sprite = this.scene.physics.add.image(toTopLeft(this.railway.x), toTopLeft(this.railway.y), 'train').setInteractive()
     }
 
     currentStretch() {
@@ -138,34 +154,57 @@ export class Train {
         }
     }
 
-    update(scene: Phaser.Scene, player: any) {
+    incrementStretchOrReset() {
+        if (this.currentStretchIndex === this.railway.stretches.length - 1) {
+            this.sprite.setX(toTopLeft(this.railway.x))
+            this.sprite.setY(toTopLeft(this.railway.y))
+            this.currentStretchIndex = 0
+        } else {
+            this.currentStretchIndex = this.currentStretchIndex + 1
+        }
+    }
+
+    update() {
         const nextY = this.getNextY()
         const nextX = this.getNextX()
 
+        if (this.scene.physics.overlap(this.sprite, this.railway.stations)) {
+            this.throttledIsAtStation();
+            setTimeout(() => {
+                this.isAtStation = false
+            }, PAUSE_AT_STATION_FOR_MS)
+        }
+
+        if (this.isAtStation) {
+            this.setVelocityAndMaybePlayer(this.scene, 'x', 0, this.player);
+            this.setVelocityAndMaybePlayer(this.scene, 'y', 0, this.player);
+            return
+        }
+
         if (this.currentStretch().direction === 'down' && this.sprite.y <= nextY) {
             this.sprite.angle = 180
-            this.setVelocityAndMaybePlayer(scene, 'y', 50, player);
+            this.setVelocityAndMaybePlayer(this.scene, 'y', 50, this.player);
         } else if (this.currentStretch().direction === 'right' && this.sprite.x <= nextX) {
             this.sprite.angle = 90
-            this.setVelocityAndMaybePlayer(scene, 'x', 50, player);
+            this.setVelocityAndMaybePlayer(this.scene, 'x', 50, this.player);
         } else if (this.currentStretch().direction === 'up' && this.sprite.y >= nextY) {
             this.sprite.angle = 0
-            this.setVelocityAndMaybePlayer(scene, 'y', -50, player);
+            this.setVelocityAndMaybePlayer(this.scene, 'y', -50, this.player);
         } else if (this.currentStretch().direction === 'left' && this.sprite.x >= nextX) {
             this.sprite.angle = 270
-            this.setVelocityAndMaybePlayer(scene, 'x', -50, player);
+            this.setVelocityAndMaybePlayer(this.scene, 'x', -50, this.player);
         } else {
-            this.setVelocityAndMaybePlayer(scene, 'x', 0, player);
-            this.setVelocityAndMaybePlayer(scene, 'y', 0, player);
+            this.setVelocityAndMaybePlayer(this.scene, 'x', 0, this.player);
+            this.setVelocityAndMaybePlayer(this.scene, 'y', 0, this.player);
 
             if (this.currentStretch().direction === 'down' && this.sprite.y >= nextY) {
-                this.currentStretchIndex = this.currentStretchIndex + 1
+                this.incrementStretchOrReset()
             } else if (this.currentStretch().direction === 'right' && this.sprite.x >= nextX) {
-                this.currentStretchIndex = this.currentStretchIndex + 1
+                this.incrementStretchOrReset()
             } else if (this.currentStretch().direction === 'up' && this.sprite.y <= nextY) {
-                this.currentStretchIndex = this.currentStretchIndex + 1
+                this.incrementStretchOrReset()
             } else if (this.currentStretch().direction === 'left' && this.sprite.x <= nextX) {
-                this.currentStretchIndex = this.currentStretchIndex + 1
+                this.incrementStretchOrReset()
             }
         }
     }
