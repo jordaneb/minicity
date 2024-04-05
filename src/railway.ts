@@ -96,7 +96,7 @@ export class Train {
 
     private throttledIsAtStation = _.throttle(() => {
         this.isAtStation = true
-    }, PAUSE_AT_STATION_FOR_MS + 200)
+    }, PAUSE_AT_STATION_FOR_MS + 1000)
 
     draw() {
         this.sprite = this.scene.physics.add.image(toTopLeft(this.railway.x), toTopLeft(this.railway.y), 'train').setInteractive()
@@ -188,16 +188,16 @@ export class Train {
 
         if (this.currentStretch().direction === 'down' && this.sprite.y <= nextY) {
             this.sprite.angle = 180
-            this.setVelocityAndMaybePlayer(this.scene, 'y', 50, this.player);
+            this.setVelocityAndMaybePlayer(this.scene, 'y', 85, this.player);
         } else if (this.currentStretch().direction === 'right' && this.sprite.x <= nextX) {
             this.sprite.angle = 90
-            this.setVelocityAndMaybePlayer(this.scene, 'x', 50, this.player);
+            this.setVelocityAndMaybePlayer(this.scene, 'x', 85, this.player);
         } else if (this.currentStretch().direction === 'up' && this.sprite.y >= nextY) {
             this.sprite.angle = 0
-            this.setVelocityAndMaybePlayer(this.scene, 'y', -50, this.player);
+            this.setVelocityAndMaybePlayer(this.scene, 'y', -85, this.player);
         } else if (this.currentStretch().direction === 'left' && this.sprite.x >= nextX) {
             this.sprite.angle = 270
-            this.setVelocityAndMaybePlayer(this.scene, 'x', -50, this.player);
+            this.setVelocityAndMaybePlayer(this.scene, 'x', -85, this.player);
         } else {
             this.setVelocityAndMaybePlayer(this.scene, 'x', 0, this.player);
             this.setVelocityAndMaybePlayer(this.scene, 'y', 0, this.player);

@@ -124,6 +124,7 @@ class MiniCity extends Phaser.Scene {
             {direction: 'left', length: 4},
             {direction: 'left', length: 1, isStation: true},
             {direction: 'left', length: 10},
+            {direction: 'up', length: 15},
         ])
         railway.draw(this)
 
@@ -138,22 +139,24 @@ class MiniCity extends Phaser.Scene {
     update() {
         train.update()
         
-        if (cursors.left.isDown && player.x >= 0) {
-            player.setVelocityX(-100);
-        }
-        else if (cursors.right.isDown && player.x <= xLimit) {
-            player.setVelocityX(100);
-        }
-        else if (cursors.up.isDown && player.y <= yLimit) {
-            player.setVelocityY(-100);
-        }
-        else if (cursors.down.isDown && player.y >= 0) {
-            player.setVelocityY(100);
-        }
-        else {
-            if (!train.playerOnBoard) {
-                player.setVelocityX(0);
-                player.setVelocityY(0);
+        if (!train.playerOnBoard || (train.playerOnBoard && train.isAtStation)) {
+            if (cursors.left.isDown && player.x >= 0) {
+                player.setVelocityX(-42);
+            }
+            else if (cursors.right.isDown && player.x <= xLimit) {
+                player.setVelocityX(42);
+            }
+            else if (cursors.up.isDown && player.y <= yLimit) {
+                player.setVelocityY(-42);
+            }
+            else if (cursors.down.isDown && player.y >= 0) {
+                player.setVelocityY(42);
+            }
+            else {
+                if (!train.playerOnBoard) {
+                    player.setVelocityX(0);
+                    player.setVelocityY(0);
+                }
             }
         }
 
