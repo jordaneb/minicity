@@ -1,20 +1,17 @@
 import Phaser from "phaser";
+import { Block } from './types';
+import { Railway, Train } from './railway';
 
 var player;
 var solidBlocks;
 var cursors;
+var railway: Railway;
+var train: Train;
 
 const tileSize = 16;
 
-var yLimit = tileSize * 25;
-var xLimit = tileSize * 25;
-
-type BlockType = 'dirt' | 'concrete' | 'concrete-floor' | 'none'
-
-interface Block {
-    type: BlockType;
-    solid: boolean;
-}
+var yLimit = tileSize * 35;
+var xLimit = tileSize * 35;
 
 type Schematic = ReadonlyArray<ReadonlyArray<Block>>
 
@@ -102,8 +99,8 @@ class MiniCity extends Phaser.Scene {
         schematic.map((row, rowIndex) => {
             row.map((block, colIndex) => {
                 this.drawBlock(x + rowIndex, y + colIndex, block)
-            })
-        })
+            });
+        });
     }
     
     create() {
@@ -114,6 +111,17 @@ class MiniCity extends Phaser.Scene {
 
         this.drawGround();
         this.drawBuilding(10, 15, concreteShack)
+
+        railway = new Railway(1, 1, [
+            {direction: 'down', length: 4},
+            {direction: 'right', length: 10},
+            {direction: 'up', length: 3},
+            {direction: 'left', length: 5},
+        ])
+        railway.draw(this)
+
+        train = new Train(railway)
+        train.draw(this)
     
         if (this.input.keyboard) {
             cursors = this.input.keyboard.createCursorKeys();
@@ -121,6 +129,8 @@ class MiniCity extends Phaser.Scene {
     }
     
     update() {
+        train.update(this)
+        
         if (cursors.left.isDown && player.x >= 0) {
             player.setVelocityX(-100); //go left
         }
