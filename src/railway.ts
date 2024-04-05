@@ -28,7 +28,12 @@ export class Railway {
 
         this.stretches.map(stretch => {
             for (var i = 0; i < stretch.length; i++) {
-                scene.add.image(toTopLeft(currentX), toTopLeft(currentY), 'concrete-floor')
+                if (stretch.direction === 'left' || stretch.direction === 'right') {
+                    const rail = scene.add.image(toTopLeft(currentX), toTopLeft(currentY), 'rail')
+                    rail.angle = 90
+                } else {
+                    scene.add.image(toTopLeft(currentX), toTopLeft(currentY), 'rail')
+                }
 
                 if (stretch.direction === 'up') {
                     currentY = currentY - 1
@@ -56,7 +61,7 @@ export class Train {
     }
 
     draw(scene: Phaser.Scene) {
-        this.sprite = scene.physics.add.image(toTopLeft(this.railway.x), toTopLeft(this.railway.y), 'concrete').setInteractive()
+        this.sprite = scene.physics.add.image(toTopLeft(this.railway.x), toTopLeft(this.railway.y), 'train').setInteractive()
     }
 
     currentStretch() {
@@ -121,12 +126,16 @@ export class Train {
         const nextX = this.getNextX()
 
         if (this.currentStretch().direction === 'down' && this.sprite.y <= nextY) {
+            this.sprite.angle = 180
             this.setVelocityAndMaybePlayer(scene, 'y', 50, player);
         } else if (this.currentStretch().direction === 'right' && this.sprite.x <= nextX) {
+            this.sprite.angle = 90
             this.setVelocityAndMaybePlayer(scene, 'x', 50, player);
         } else if (this.currentStretch().direction === 'up' && this.sprite.y >= nextY) {
+            this.sprite.angle = 0
             this.setVelocityAndMaybePlayer(scene, 'y', -50, player);
         } else if (this.currentStretch().direction === 'left' && this.sprite.x >= nextX) {
+            this.sprite.angle = 270
             this.setVelocityAndMaybePlayer(scene, 'x', -50, player);
         } else {
             this.setVelocityAndMaybePlayer(scene, 'x', 0, player);

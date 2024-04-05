@@ -66,6 +66,8 @@ class MiniCity extends Phaser.Scene {
         this.load.image('dirt', 'dirt.png');
         this.load.image('concrete', 'concrete.png');
         this.load.image('concrete-floor', 'concrete-floor.png');
+        this.load.image('rail', 'rail.png');
+        this.load.image('train', 'train.png');
 
         solidBlocks = this.physics.add.staticGroup();
     }
