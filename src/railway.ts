@@ -39,13 +39,18 @@ export class Railway {
             this.stations = [...this.stations, rail]
 
             if (isHorizontal) {
-                scene.add.image(toTopLeft(x), toTopLeft(y + 1), 'concrete-floor')
-                scene.add.image(toTopLeft(x + 1), toTopLeft(y + 1), 'concrete-floor')
-                scene.add.image(toTopLeft(x - 1), toTopLeft(y + 1), 'concrete-floor')
+                scene.add.image(toTopLeft(x), toTopLeft(y + 1), 'rail-platform')
+                scene.add.image(toTopLeft(x + 1), toTopLeft(y + 1), 'rail-platform')
+                scene.add.image(toTopLeft(x - 1), toTopLeft(y + 1), 'rail-platform')
             } else {
-                scene.add.image(toTopLeft(x + 1), toTopLeft(y), 'concrete-floor')
-                scene.add.image(toTopLeft(x + 1), toTopLeft(y + 1), 'concrete-floor')
-                scene.add.image(toTopLeft(x + 1), toTopLeft(y - 1), 'concrete-floor')
+                const platformImages = [
+                    scene.add.image(toTopLeft(x + 1), toTopLeft(y), 'rail-platform'),
+                    scene.add.image(toTopLeft(x + 1), toTopLeft(y + 1), 'rail-platform'),
+                    scene.add.image(toTopLeft(x + 1), toTopLeft(y - 1), 'rail-platform'),
+                ]
+                platformImages.map(platformImage => {
+                    platformImage.angle = -90
+                })
             }
         }
     }
