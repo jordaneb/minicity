@@ -104,9 +104,10 @@ class MiniCity extends Phaser.Scene {
     }
     
     create() {
-        player = this.physics.add.sprite(300, 300, 'circle');
+        player= this.physics.add.sprite(300, 300, 'circle');
         player.setScale(0.05);
         player.setDepth(100)
+        player.setInteractive()
         this.physics.add.collider(player, solidBlocks);
 
         this.drawGround();
@@ -129,23 +130,26 @@ class MiniCity extends Phaser.Scene {
     }
     
     update() {
-        train.update(this)
+        train.update(this, player)
         
         if (cursors.left.isDown && player.x >= 0) {
-            player.setVelocityX(-100); //go left
+            player.setVelocityX(-100);
         }
         else if (cursors.right.isDown && player.x <= xLimit) {
-            player.setVelocityX(100); //go right
+            player.setVelocityX(100);
         }
         else if (cursors.up.isDown && player.y <= yLimit) {
-            player.setVelocityY(-100); //go right
+            player.setVelocityY(-100);
         }
         else if (cursors.down.isDown && player.y >= 0) {
-            player.setVelocityY(100); //go right
+            player.setVelocityY(100);
         }
         else {
-            player.setVelocityX(0); //don't move left or right
-            player.setVelocityY(0);
+            console.log(train.playerOnBoard)
+            if (!train.playerOnBoard) {
+                player.setVelocityX(0);
+                player.setVelocityY(0);
+            }
         }
 
         this.cameras.main.centerOn(player.x, player.y);
