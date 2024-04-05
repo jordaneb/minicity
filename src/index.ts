@@ -1,62 +1,15 @@
 import Phaser from "phaser";
-import { Block } from './types';
+import { Block, Schematic } from './types';
 import { Railway, Train } from './railway';
+import { tileSize, yLimit, xLimit } from './const';
+import { river, concreteShack } from './schematics';
+import { toTopLeft } from "./coord";
 
 var player;
 var solidBlocks;
 var cursors;
 var railway: Railway;
 var train: Train;
-
-const tileSize = 16;
-
-var yLimit = tileSize * 35;
-var xLimit = tileSize * 35;
-
-type Schematic = ReadonlyArray<ReadonlyArray<Block>>
-
-const concreteShack: Schematic = [
-    [
-        {type: 'concrete', solid: true},
-        {type: 'concrete', solid: true},
-        {type: 'concrete', solid: true},
-        {type: 'concrete', solid: true},
-        {type: 'concrete', solid: true},
-        {type: 'concrete', solid: true}
-    ],
-    [
-        {type: 'concrete', solid: true},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false}
-    ],
-    [
-        {type: 'concrete', solid: true},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete', solid: true}
-    ],
-    [
-        {type: 'concrete', solid: true},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete', solid: true}
-    ],
-    [
-        {type: 'concrete', solid: true},
-        {type: 'concrete', solid: true},
-        {type: 'concrete', solid: true},
-        {type: 'concrete', solid: true},
-        {type: 'concrete', solid: true},
-        {type: 'concrete', solid: true}
-    ],
-]
 
 class MiniCity extends Phaser.Scene {
     preload() {
@@ -69,6 +22,7 @@ class MiniCity extends Phaser.Scene {
         this.load.image('rail', 'rail.png');
         this.load.image('rail-platform', 'rail-platform.png');
         this.load.image('train', 'train.png');
+        this.load.image('water', 'water.gif');
 
         solidBlocks = this.physics.add.staticGroup();
     }
@@ -107,24 +61,32 @@ class MiniCity extends Phaser.Scene {
     }
     
     create() {
-        player= this.physics.add.sprite(300, 300, 'circle');
+        player = this.physics.add.sprite(300, 300, 'circle');
+        player.setX(toTopLeft(2))
+        player.setY(toTopLeft(2))
         player.setScale(0.05);
         player.setDepth(100)
         player.setInteractive()
+        
         this.physics.add.collider(player, solidBlocks);
 
         this.drawGround();
         this.drawBuilding(10, 10, concreteShack)
+        this.drawBuilding(17, 0, river);
 
         railway = new Railway(3, 3, [
             {direction: 'right', length: 2},
             {direction: 'right', length: 1, isStation: true},
-            {direction: 'right', length: 12},
-            {direction: 'down', length: 15},
-            {direction: 'left', length: 4},
+            {direction: 'right', length: 15},
+            {direction: 'down', length: 8},
+            {direction: 'down', length: 1, isStation: true},
+            {direction: 'down', length: 10},
+            {direction: 'left', length: 6},
+            {direction: 'up', length: 5},
+            {direction: 'left', length: 5},
             {direction: 'left', length: 1, isStation: true},
-            {direction: 'left', length: 10},
-            {direction: 'up', length: 15},
+            {direction: 'left', length: 6},
+            {direction: 'up', length: 14},
         ])
         railway.draw(this)
 

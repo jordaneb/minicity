@@ -1,4 +1,4 @@
-export type BlockType = 'dirt' | 'concrete' | 'concrete-floor' | 'none'
+export type BlockType = 'dirt' | 'concrete' | 'concrete-floor' | 'water' | 'none'
 
 export interface Block {
     type: BlockType;
@@ -11,3 +11,5 @@ export interface Coord {
 }
 
 export type Direction = 'up' | 'down' | 'left' | 'right';
+
+export type Schematic = ReadonlyArray<ReadonlyArray<Block>>
