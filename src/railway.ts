@@ -4,7 +4,8 @@ import Phaser, { Geom } from 'phaser';
 
 interface RailwayStretch {
     direction: Direction,
-    length: number
+    length: number,
+    isStation?: boolean;
 }
 
 export class Railway {
@@ -26,14 +27,30 @@ export class Railway {
         var currentX = this.x
         var currentY = this.y
 
+        function drawRail(x: number, y: number, isHorizontal: boolean, isStation: boolean) {
+            const rail = scene.add.image(toTopLeft(currentX), toTopLeft(currentY), 'rail')
+
+            if (isHorizontal) {
+                rail.angle = 90
+            }
+
+            if (isStation) {
+                if (isHorizontal) {
+                    scene.add.image(toTopLeft(currentX), toTopLeft(currentY + 1), 'concrete-floor')
+                    scene.add.image(toTopLeft(currentX + 1), toTopLeft(currentY + 1), 'concrete-floor')
+                    scene.add.image(toTopLeft(currentX - 1), toTopLeft(currentY + 1), 'concrete-floor')
+                } else {
+                    scene.add.image(toTopLeft(currentX + 1), toTopLeft(currentY), 'concrete-floor')
+                    scene.add.image(toTopLeft(currentX + 1), toTopLeft(currentY + 1), 'concrete-floor')
+                    scene.add.image(toTopLeft(currentX + 1), toTopLeft(currentY - 1), 'concrete-floor')
+                }
+            }
+        }
+
         this.stretches.map(stretch => {
             for (var i = 0; i < stretch.length; i++) {
-                if (stretch.direction === 'left' || stretch.direction === 'right') {
-                    const rail = scene.add.image(toTopLeft(currentX), toTopLeft(currentY), 'rail')
-                    rail.angle = 90
-                } else {
-                    scene.add.image(toTopLeft(currentX), toTopLeft(currentY), 'rail')
-                }
+                const isHorizontal = stretch.direction === 'left' || stretch.direction === 'right'
+                drawRail(toTopLeft(currentX), toTopLeft(currentY), isHorizontal, stretch.isStation)
 
                 if (stretch.direction === 'up') {
                     currentY = currentY - 1

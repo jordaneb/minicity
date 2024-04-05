@@ -116,9 +116,13 @@ class MiniCity extends Phaser.Scene {
         this.drawBuilding(10, 15, concreteShack)
 
         railway = new Railway(1, 1, [
-            {direction: 'down', length: 4},
-            {direction: 'right', length: 10},
-            {direction: 'up', length: 3},
+            {direction: 'down', length: 6},
+            {direction: 'right', length: 3},
+            {direction: 'right', length: 1, isStation: true},
+            {direction: 'right', length: 2},
+            {direction: 'up', length: 2},
+            {direction: 'up', length: 1, isStation: true},
+            {direction: 'up', length: 2},
             {direction: 'left', length: 5},
         ])
         railway.draw(this)
@@ -147,7 +151,6 @@ class MiniCity extends Phaser.Scene {
             player.setVelocityY(100);
         }
         else {
-            console.log(train.playerOnBoard)
             if (!train.playerOnBoard) {
                 player.setVelocityX(0);
                 player.setVelocityY(0);
