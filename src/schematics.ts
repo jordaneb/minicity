@@ -48,7 +48,6 @@ export const concreteShack: Schematic = [
 export const river: Schematic = function(): Schematic {
     return _.times(4, () => {
         return _.times(MAX_HEIGHT, (time: number) => {
-            console.log(time)
             if (time === 3) {
                 return {type: 'water', solid: false}
             }
