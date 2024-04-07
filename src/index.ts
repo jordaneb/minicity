@@ -13,7 +13,7 @@ var train: Train;
 
 class MiniCity extends Phaser.Scene {
     preload() {
-        this.load.setBaseURL((process && process.env.ENVIRONMENT === 'dev') ? 'http://localhost:3000/static/' : 'https://interactive.edbrn.com/static/')
+        this.load.setBaseURL((typeof process !== 'undefined' && process.env.ENVIRONMENT === 'dev') ? 'http://localhost:3000/static/' : 'https://interactive.edbrn.com/static/')
     
         this.load.image('circle', 'circle.webp');
         this.load.image('dirt', 'dirt.png');
