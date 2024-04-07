@@ -23,6 +23,7 @@ class MiniCity extends Phaser.Scene {
         this.load.image('rail-platform', 'rail-platform.png');
         this.load.image('train', 'train.png');
         this.load.image('water', 'water.gif');
+        this.load.image('grass', 'grass.png');
 
         solidBlocks = this.physics.add.staticGroup();
     }
@@ -30,7 +31,7 @@ class MiniCity extends Phaser.Scene {
     drawGround() {
         for (var row = 0; row < xLimit / tileSize; row++) {
             for (var col = 0; col < yLimit / tileSize; col++) {
-                this.add.image(row * tileSize, col * tileSize, 'dirt');
+                this.add.image(row * tileSize, col * tileSize, 'grass');
             }
         }
     }
@@ -71,13 +72,13 @@ class MiniCity extends Phaser.Scene {
         this.physics.add.collider(player, solidBlocks);
 
         this.drawGround();
-        this.drawBuilding(10, 10, concreteShack)
-        this.drawBuilding(17, 0, river);
+        this.drawBuilding(7, 5, concreteShack)
+        this.drawBuilding(14, 0, river);
 
         railway = new Railway(3, 3, [
             {direction: 'right', length: 2},
             {direction: 'right', length: 1, isStation: true},
-            {direction: 'right', length: 15},
+            {direction: 'right', length: 17},
             {direction: 'down', length: 8},
             {direction: 'down', length: 1, isStation: true},
             {direction: 'down', length: 10},
@@ -85,7 +86,7 @@ class MiniCity extends Phaser.Scene {
             {direction: 'up', length: 5},
             {direction: 'left', length: 5},
             {direction: 'left', length: 1, isStation: true},
-            {direction: 'left', length: 6},
+            {direction: 'left', length: 8},
             {direction: 'up', length: 14},
         ])
         railway.draw(this)

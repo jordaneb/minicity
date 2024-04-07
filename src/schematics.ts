@@ -46,7 +46,7 @@ export const concreteShack: Schematic = [
 ]
 
 export const river: Schematic = function(): Schematic {
-    return _.times(4, () => {
+    const river: Schematic = _.times(4, () => {
         return _.times(MAX_HEIGHT, (time: number) => {
             if (time === 3) {
                 return {type: 'water', solid: false}
@@ -59,4 +59,10 @@ export const river: Schematic = function(): Schematic {
             return {type: 'water', solid: true}
         })
     })
+
+    return [
+        _.times(MAX_HEIGHT, () => ({type: 'concrete-floor', solid: false})),
+        ...river,
+        _.times(MAX_HEIGHT, () => ({type: 'concrete-floor', solid: false})),
+    ]
 }()

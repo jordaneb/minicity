@@ -1,4 +1,4 @@
-export type BlockType = 'dirt' | 'concrete' | 'concrete-floor' | 'water' | 'none'
+export type BlockType = 'grass' | 'dirt' | 'concrete' | 'concrete-floor' | 'water' | 'none'
 
 export interface Block {
     type: BlockType;
