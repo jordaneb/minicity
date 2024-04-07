@@ -78,15 +78,15 @@ class MiniCity extends Phaser.Scene {
         railway = new Railway(3, 3, [
             {direction: 'right', length: 2},
             {direction: 'right', length: 1, isStation: true},
-            {direction: 'right', length: 17},
+            {direction: 'right', length: 16},
             {direction: 'down', length: 8},
             {direction: 'down', length: 1, isStation: true},
             {direction: 'down', length: 10},
-            {direction: 'left', length: 6},
+            {direction: 'left', length: 11},
             {direction: 'up', length: 5},
-            {direction: 'left', length: 5},
+            {direction: 'left', length: 3},
             {direction: 'left', length: 1, isStation: true},
-            {direction: 'left', length: 8},
+            {direction: 'left', length: 4},
             {direction: 'up', length: 14},
         ])
         railway.draw(this)
