@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { Block, Schematic } from './types';
 import { Railway, Train } from './railway';
 import { tileSize, yLimit, xLimit } from './const';
-import { river, concreteShack } from './schematics';
+import { garden, river, smallHouse, trainStation } from './schematics';
 import { toTopLeft } from "./coord";
 import InformationPoint from "./information-point";
 
@@ -27,6 +27,7 @@ class MiniCity extends Phaser.Scene {
         this.load.image('train', 'train.png');
         this.load.image('water', 'water.gif');
         this.load.image('grass', 'grass.png');
+        this.load.image('fence', 'fence.png');
 
         solidBlocks = this.physics.add.staticGroup();
     }
@@ -41,10 +42,16 @@ class MiniCity extends Phaser.Scene {
 
     drawBlock(x: number, y: number, block: Block) {
         if (block.type !== 'none') {
+            var blockCreated
+
             if (block.solid) {
-                solidBlocks.create(toTopLeft(x), toTopLeft(y), block.type)
+                blockCreated = solidBlocks.create(toTopLeft(x), toTopLeft(y), block.type)
             } else {
-                this.add.image(toTopLeft(x), toTopLeft(y), block.type)
+                blockCreated = this.add.image(toTopLeft(x), toTopLeft(y), block.type)
+            }
+
+            if (block.horizontal) {
+                blockCreated.angle = 90
             }
         }
     }
@@ -67,7 +74,7 @@ class MiniCity extends Phaser.Scene {
     create() {
         player = this.physics.add.sprite(300, 300, 'circle');
         player.setX(toTopLeft(2))
-        player.setY(toTopLeft(2))
+        player.setY(toTopLeft(18))
         player.setScale(0.05);
         player.setDepth(100)
         player.setInteractive()
@@ -77,13 +84,16 @@ class MiniCity extends Phaser.Scene {
         this.physics.add.collider(player, solidBlocks);
 
         this.drawGround();
-        this.drawBuilding(7, 5, concreteShack)
+        this.drawBuilding(5, 4, trainStation)
+        this.drawBuilding(5, 11, smallHouse)
+        this.drawBuilding(10, 11, smallHouse)
+        this.drawBuilding(2, 18, garden)
         this.drawBuilding(14, 0, river);
 
         railway = new Railway(3, 3, [
-            {direction: 'right', length: 2},
+            {direction: 'right', length: 4},
             {direction: 'right', length: 1, isStation: true},
-            {direction: 'right', length: 16},
+            {direction: 'right', length: 14},
             {direction: 'down', length: 8},
             {direction: 'down', length: 1, isStation: true},
             {direction: 'down', length: 10},

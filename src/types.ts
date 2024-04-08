@@ -1,8 +1,9 @@
-export type BlockType = 'grass' | 'dirt' | 'concrete' | 'concrete-floor' | 'water' | 'none'
+export type BlockType = 'fence' | 'grass' | 'dirt' | 'concrete' | 'concrete-floor' | 'water' | 'none'
 
 export interface Block {
     type: BlockType;
     solid: boolean;
+    horizontal?: boolean;
 }
 
 export interface Coord {

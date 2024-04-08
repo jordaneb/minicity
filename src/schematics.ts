@@ -2,47 +2,165 @@ import { MAX_HEIGHT, yLimit } from "./const";
 import { Block, Schematic } from "./types"
 import _ from 'underscore';
 
-export const concreteShack: Schematic = [
+export const trainStation: Schematic = [
     [
         {type: 'concrete', solid: true},
         {type: 'concrete', solid: true},
         {type: 'concrete', solid: true},
         {type: 'concrete', solid: true},
         {type: 'concrete', solid: true},
-        {type: 'concrete', solid: true}
+    ],
+    [
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete', solid: true},
+    ],
+    [
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete', solid: true},
+    ],
+    [
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete-floor', solid: true},
+        {type: 'concrete', solid: true},
+    ],
+    [
+        {type: 'none', solid: false},
+        {type: 'concrete', solid: true},
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete', solid: true},
+    ],
+    [
+        {type: 'none', solid: false},
+        {type: 'concrete', solid: true},
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete-floor', solid: false},
+    ],
+    [
+        {type: 'none', solid: false},
+        {type: 'concrete', solid: true},
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete-floor', solid: false},
+    ],
+    [
+        {type: 'none', solid: false},
+        {type: 'concrete', solid: true},
+        {type: 'concrete', solid: true},
+        {type: 'concrete', solid: true},
+        {type: 'concrete', solid: true},
+    ]
+]
+
+export const smallHouse: Schematic = [
+    [
+        {type: 'concrete', solid: true},
+        {type: 'concrete', solid: true},
+        {type: 'concrete', solid: true},
+        {type: 'concrete', solid: true},
+    ],
+    [
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete-floor', solid: false},
+        {type: 'concrete', solid: true},
     ],
     [
         {type: 'concrete', solid: true},
         {type: 'concrete-floor', solid: false},
         {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false}
-    ],
-    [
         {type: 'concrete', solid: true},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete', solid: true}
-    ],
-    [
-        {type: 'concrete', solid: true},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete-floor', solid: false},
-        {type: 'concrete', solid: true}
     ],
     [
         {type: 'concrete', solid: true},
         {type: 'concrete', solid: true},
         {type: 'concrete', solid: true},
         {type: 'concrete', solid: true},
+    ]
+]
+
+export const garden: Schematic = [
+    [
         {type: 'concrete', solid: true},
-        {type: 'concrete', solid: true}
+        {type: 'fence', solid: true},
+        {type: 'fence', solid: true},
+        {type: 'fence', solid: true},
+        {type: 'fence', solid: true},
+        {type: 'concrete', solid: true},
     ],
+    [
+        {type: 'fence', solid: true, horizontal: true},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'fence', solid: true, horizontal: true},
+    ],
+    [
+        {type: 'fence', solid: true, horizontal: true},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'fence', solid: true, horizontal: true},
+    ],
+    [
+        {type: 'fence', solid: true, horizontal: true},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'fence', solid: true, horizontal: true},
+    ],
+    [
+        {type: 'concrete', solid: true},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'fence', solid: true, horizontal: true},
+    ],
+    [
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'fence', solid: true, horizontal: true},
+    ],
+    [
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'fence', solid: true, horizontal: true},
+    ],
+    [
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'none', solid: false},
+        {type: 'fence', solid: true, horizontal: true},
+    ],
+    [
+        {type: 'concrete', solid: true},
+        {type: 'fence', solid: true},
+        {type: 'fence', solid: true},
+        {type: 'fence', solid: true},
+        {type: 'fence', solid: true},
+        {type: 'concrete', solid: true},
+    ]
 ]
 
 export const river: Schematic = function(): Schematic {
