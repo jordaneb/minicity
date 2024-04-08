@@ -15,13 +15,14 @@ var informationPoints: InformationPoint[] = []
 
 class MiniCity extends Phaser.Scene {
     preload() {
-        this.load.setBaseURL((typeof process.env.ENVIRONMENT !== 'undefined' && process.env.ENVIRONMENT === 'dev') ? 'http://localhost:3000/static/' : 'https://interactive-demo.apps.edbrn.com/static/')
+        this.load.setBaseURL((typeof __BUILDTIME__ENVIRONMENT !== 'undefined' && __BUILDTIME__ENVIRONMENT === 'dev') ? 'http://localhost:3000/static/' : 'https://interactive-demo.apps.edbrn.com/static/')
     
         this.load.image('circle', 'circle.webp');
         this.load.image('dirt', 'dirt.png');
         this.load.image('concrete', 'concrete.png');
         this.load.image('concrete-floor', 'concrete-floor.png');
         this.load.image('rail', 'rail.png');
+        this.load.image('rail-corner', 'rail-corner.png');
         this.load.image('rail-platform', 'rail-platform.png');
         this.load.image('train', 'train.png');
         this.load.image('water', 'water.gif');
@@ -99,7 +100,8 @@ class MiniCity extends Phaser.Scene {
         train.draw()
 
         informationPoints = [
-            new InformationPoint(this, 1, 1, player, "Welcome. This is an interactive world (albeit very basic). You can ride the train - just wait for it at a station and step aboard when it stops moving.")
+            new InformationPoint(this, 1, 1, player, "Welcome. This is an interactive world (albeit very basic). You can ride the train - just wait for it at a station and step aboard when it stops moving."),
+            new InformationPoint(this, 2, 3, player, "Yay info point 2."),
         ]
         informationPoints.map(informationPoint => informationPoint.draw())
     
