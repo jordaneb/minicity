@@ -73,8 +73,8 @@ class MiniCity extends Phaser.Scene {
     
     create() {
         player = this.physics.add.sprite(300, 300, 'circle');
-        player.setX(toTopLeft(2))
-        player.setY(toTopLeft(18))
+        player.setX(toTopLeft(7))
+        player.setY(toTopLeft(5))
         player.setScale(0.05);
         player.setDepth(100)
         player.setInteractive()
