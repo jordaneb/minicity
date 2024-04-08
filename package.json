@@ -7,7 +7,7 @@
     "test": "jest",
     "make-directories": "mkdir -p static/js",
     "build": "npm run make-directories && esbuild src/index.ts --bundle --outfile=static/js/bundle.js",
-    "watch": "npm run build -- --watch --define:process.env.ENVIRONMENT=\\\"dev\\\""
+    "watch": "npm run build -- --watch --define:__BUILDTIME__ENVIRONMENT=\\\"dev\\\""
   },
   "author": "edbrn",
   "license": "ISC",
