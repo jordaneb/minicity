@@ -41,9 +41,9 @@ class MiniCity extends Phaser.Scene {
     drawBlock(x: number, y: number, block: Block) {
         if (block.type !== 'none') {
             if (block.solid) {
-                solidBlocks.create(x * 16, y * 16, block.type)
+                solidBlocks.create(toTopLeft(x), toTopLeft(y), block.type)
             } else {
-                this.add.image(x * 16, y * 16, block.type)
+                this.add.image(toTopLeft(x), toTopLeft(y), block.type)
             }
         }
     }
