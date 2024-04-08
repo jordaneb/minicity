@@ -4,12 +4,14 @@ import { Railway, Train } from './railway';
 import { tileSize, yLimit, xLimit } from './const';
 import { river, concreteShack } from './schematics';
 import { toTopLeft } from "./coord";
+import InformationPoint from "./information-point";
 
 var player;
 var solidBlocks;
 var cursors;
 var railway: Railway;
 var train: Train;
+var informationPoints: InformationPoint[] = []
 
 class MiniCity extends Phaser.Scene {
     preload() {
@@ -68,6 +70,8 @@ class MiniCity extends Phaser.Scene {
         player.setScale(0.05);
         player.setDepth(100)
         player.setInteractive()
+
+        this.cameras.main.setZoom(1.5)
         
         this.physics.add.collider(player, solidBlocks);
 
@@ -93,6 +97,11 @@ class MiniCity extends Phaser.Scene {
 
         train = new Train(railway, this, player)
         train.draw()
+
+        informationPoints = [
+            new InformationPoint(this, 1, 1, player, "Welcome. This is an interactive world (albeit very basic). You can ride the train - just wait for it at a station and step aboard when it stops moving.")
+        ]
+        informationPoints.map(informationPoint => informationPoint.draw())
     
         if (this.input.keyboard) {
             cursors = this.input.keyboard.createCursorKeys();
