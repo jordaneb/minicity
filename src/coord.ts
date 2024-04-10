@@ -5,5 +5,5 @@ export function toTopLeft(coord: number) {
 }
 
 export function fromTopLeft(preciseCoord: number) {
-    return preciseCoord / 16
+    return Math.round(preciseCoord / 16)
 }

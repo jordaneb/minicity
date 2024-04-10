@@ -3,7 +3,7 @@ import { Block, Schematic } from './types';
 import { Railway, Train } from './railway';
 import { tileSize, yLimit, xLimit } from './const';
 import { garden, river, smallHouse, trainStation } from './schematics';
-import { toTopLeft } from "./coord";
+import { fromTopLeft, toTopLeft } from "./coord";
 import InformationPoint from "./information-point";
 
 var player;
@@ -111,8 +111,7 @@ class MiniCity extends Phaser.Scene {
         train.draw()
 
         informationPoints = [
-            new InformationPoint(this, 1, 1, player, "Welcome. This is an interactive world (albeit very basic). You can ride the train - just wait for it at a station and step aboard when it stops moving."),
-            new InformationPoint(this, 2, 3, player, "Yay info point 2."),
+            new InformationPoint(this, 7, 6, player, "Welcome. This is an interactive world (albeit very basic). You can ride the train - just wait for it at a station and step aboard when it stops moving."),
         ]
         informationPoints.map(informationPoint => informationPoint.draw())
     
@@ -123,6 +122,8 @@ class MiniCity extends Phaser.Scene {
     
     update() {
         train.update()
+
+        console.log(fromTopLeft(player.x), fromTopLeft(player.y))
         
         if (!train.playerOnBoard || (train.playerOnBoard && train.isAtStation)) {
             if (cursors.left.isDown && player.x >= 0) {
