@@ -26,7 +26,7 @@ class InformationPoint {
     }
 
     draw() {
-        this.sprite = this.scene.physics.add.image(toTopLeft(this.x), toTopLeft(this.y), 'concrete-floor')
+        this.sprite = this.scene.physics.add.image(toTopLeft(this.x), toTopLeft(this.y), 'info-point')
     }
 }
 

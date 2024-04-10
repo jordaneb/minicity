@@ -28,6 +28,7 @@ class MiniCity extends Phaser.Scene {
         this.load.image('water', 'water.gif');
         this.load.image('grass', 'grass.png');
         this.load.image('fence', 'fence.png');
+        this.load.image('info-point', 'info-point.png');
 
         solidBlocks = this.physics.add.staticGroup();
     }
