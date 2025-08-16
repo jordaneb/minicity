@@ -3,7 +3,7 @@ The goal of this project was to create an interactive version of my website. I h
 
 A mini for-fun project that will be used provide an interactive window into some information.
 
-https://github.com/edbrn/minicity/assets/137718263/e267da08-834c-4dac-92ad-b92e72d6f2d7
+https://github.com/user-attachments/assets/d0d08209-c42b-47cf-b7da-63a2fd3d548e
 
 To get this running:
 
